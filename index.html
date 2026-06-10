@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Chief-of-Staff Backlog</title>
+<style>
+  :root{
+    --bg:#0f1115;
+    --card:#171a21;
+    --card-2:#1c2029;
+    --ink:#e8eaed;
+    --ink-soft:#aab0bb;
+    --ink-faint:#7c828d;
+    --line:#262b35;
+    --accent:#c9a35e;
+    --accent-soft:#e7d2a3;
+    --green:#6fb98f;
+    --blue:#7aa2d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    padding:0 0 80px;
+  }
+  .wrap{max-width:780px;margin:0 auto;padding:0 20px;}
+
+  header{
+    padding:56px 20px 40px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#13161c 0%,var(--bg) 100%);
+  }
+  header .eyebrow{
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin-bottom:14px;
+  }
+  header h1{
+    font-family:"New York","Iowan Old Style",Georgia,"Times New Roman",serif;
+    font-size:34px;line-height:1.15;font-weight:600;letter-spacing:-.01em;
+    margin-bottom:14px;
+  }
+  header p{color:var(--ink-soft);font-size:15px;max-width:560px;margin:0 auto;}
+  header .meta{margin-top:18px;font-size:12.5px;color:var(--ink-faint);}
+
+  .howto{
+    margin:34px auto 8px;background:var(--card-2);
+    border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+  }
+  .howto h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-soft);margin-bottom:10px;font-weight:600;}
+  .howto p{font-size:14px;color:var(--ink-soft);margin-bottom:8px;}
+  .howto code{
+    background:#0c0e12;border:1px solid var(--line);border-radius:6px;
+    padding:2px 7px;font-size:13px;color:var(--accent-soft);
+    font-family:"SF Mono",ui-monospace,Menlo,monospace;
+  }
+
+  .section-label{
+    margin:46px 0 6px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--ink-faint);font-weight:600;
+  }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 22px 20px;margin-top:16px;
+    transition:border-color .2s ease,transform .2s ease;
+  }
+  .card:hover{border-color:#333a47;}
+  .card .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:30px;height:30px;border-radius:8px;
+    background:linear-gradient(135deg,var(--accent) 0%,#a87f3e 100%);
+    color:#1a1206;font-weight:700;font-size:14px;margin-right:12px;
+    font-variant-numeric:tabular-nums;flex-shrink:0;
+  }
+  .card .head{display:flex;align-items:center;margin-bottom:6px;}
+  .card h3{font-size:19px;font-weight:600;letter-spacing:-.01em;}
+  .card .hook{color:var(--accent-soft);font-size:14.5px;font-style:italic;margin:2px 0 14px;}
+  .card .file{
+    font-family:"SF Mono",ui-monospace,Menlo,monospace;font-size:12px;
+    color:var(--ink-faint);margin-bottom:14px;display:block;
+  }
+  .row{margin-bottom:12px;}
+  .row:last-child{margin-bottom:0;}
+  .row .k{
+    font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+    color:var(--blue);font-weight:600;margin-bottom:3px;display:block;
+  }
+  .row.action .k{color:var(--green);}
+  .row .v{font-size:14.5px;color:var(--ink-soft);}
+  .row .v strong{color:var(--ink);font-weight:600;}
+
+  .divider{height:1px;background:var(--line);margin:6px 0 0;}
+
+  footer{
+    margin-top:50px;text-align:center;color:var(--ink-faint);font-size:12.5px;
+    padding-top:24px;border-top:1px solid var(--line);
+  }
+  footer a{color:var(--accent);text-decoration:none;}
+
+  @media (max-width:520px){
+    header{padding:42px 18px 32px;}
+    header h1{font-size:27px;}
+    .card{padding:18px 17px;}
+    .card h3{font-size:17px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Chief of Staff &middot; Backlog</div>
+  <h1>Twelve Things to Take Off Your Plate</h1>
+  <p>Pulled from a two-week recon of your sessions — what you circled, started, and left open. Ten builds, two decisions.</p>
+  <div class="meta">93 sessions &middot; MacBook + Mini &middot; May 28 – Jun 10, 2026</div>
+</header>
+
+<div class="wrap">
+
+  <div class="howto">
+    <h2>How to work these</h2>
+    <p>Each item is also a standalone file in <code>~/cos-backlog/</code>. To build one without burning context, open a fresh session and say:</p>
+    <p><code>Read ~/cos-backlog/03-duration-ledger.md and let's build it.</code></p>
+    <p>One session loads one item — not the whole backlog. Recon/planning on the big-context model; execute each build on fable-5.</p>
+  </div>
+
+  <div class="section-label">Builds &middot; rough impact order</div>
+
+  <!-- 1 -->
+  <div class="card">
+    <div class="head"><span class="num">1</span><h3>Work &ldquo;Waiting On&rdquo; system</h3></div>
+    <div class="hook">The thing that actually slips: emails where someone&rsquo;s waiting on <em>you</em>.</div>
+    <span class="file">01-waiting-on.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">Most-named gap in two weeks, and it maps to your slip pattern (no external accountability). Due dates don&rsquo;t work for you — you said so again 6/10.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">Outlook &ldquo;Waiting On&rdquo; category + saved-search folder, a 2-min daily sweep SOP, and one manufactured check-back line in Daisy&rsquo;s 5pm debrief. PHI-walled, so it&rsquo;s a designed ritual, not an integration.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Produce the one-page SOP + Outlook setup steps; add the debrief line on the Mini.</span></div>
+  </div>
+
+  <!-- 2 -->
+  <div class="card">
+    <div class="head"><span class="num">2</span><h3><code style="font-size:.8em">/today</code> cockpit in Claude Code</h3></div>
+    <div class="hook">Adjust the daily plan from the one surface you can use at work.</div>
+    <span class="file">02-today-cockpit.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">You can&rsquo;t touch Telegram at work, but the daily plan lives there. 6/9 you lived the gap — training ran long, the plan needed reshuffling mid-day.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">A skill that reads today&rsquo;s committed plan (read-only from the Mini) and lets you push blocks; updates personal calendar, which invites your work email.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Confirm the Mini state-file path + read allowlist, then scaffold the skill.</span></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="card">
+    <div class="head"><span class="num">3</span><h3>Daily Plan Phase 2: duration ledger</h3></div>
+    <div class="hook">Stop letting &ldquo;that took 90 min, not 60&rdquo; evaporate.</div>
+    <span class="file">03-duration-ledger.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">Improving estimates was the whole point of the trial. The 6/9 debrief had perfect data that nothing persisted.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">A small durations file the 5pm debrief appends to and the 7:20am proposer reads — so recurring task types learn their real length.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Add the append step to the debrief, teach the proposer to read it. Build on the Mini.</span></div>
+  </div>
+
+  <!-- 4 -->
+  <div class="card">
+    <div class="head"><span class="num">4</span><h3>Generalized check-back service</h3></div>
+    <div class="hook">The KZS-variance nudge worked — make it a one-liner for any task.</div>
+    <span class="file">04-checkback-service.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">It&rsquo;s the engine behind your highest-value behavior. Right now each check-back is hand-built.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">&ldquo;Check back on X every Friday&rdquo; → Daisy verifies the Todoist task first, nudges warmly only if open, stops when done. First target: finish the apartment move-in.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Parameterize the existing KZS-variance script. Build on the Mini.</span></div>
+  </div>
+
+  <!-- 5 -->
+  <div class="card">
+    <div class="head"><span class="num">5</span><h3>Director-track brag file</h3></div>
+    <div class="hook">Keep receipts so the next Perform &amp; Grow writes itself.</div>
+    <span class="file">05-brag-file.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">6/1 you wrote a P&amp;G self-review from memory. Two weeks of sessions are full of wins you&rsquo;d never recall at review time.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">A running HTML log (like your changelog), auto-appended weekly from sessions + Todoist + calendar, tagged by competency for director track.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Pick harvest cadence (piggyback Sunday review?), build the page + weekly append.</span></div>
+  </div>
+
+  <!-- 6 -->
+  <div class="card">
+    <div class="head"><span class="num">6</span><h3>Rounding tracker for your 14 directs</h3></div>
+    <div class="hook">&ldquo;You haven&rsquo;t sat with X in 6 weeks&rdquo; — surfaced, not remembered.</div>
+    <span class="file">06-rounding-tracker.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">&ldquo;Round&rdquo; recurs in your Big Three; delegation is your growth edge. 14 directs is too many to track by memory.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">No-PHI per-person log (last rounded, themes, delegated items, follow-ups). Daisy flags staleness + hands you a prep card before each one.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Define fields, seed roster (names only), build on the Mini. Start with TUA + KZS?</span></div>
+  </div>
+
+  <!-- 7 -->
+  <div class="card">
+    <div class="head"><span class="num">7</span><h3>Dating effort loop</h3></div>
+    <div class="hook">The accountability you said flatly doesn&rsquo;t exist anywhere else.</div>
+    <span class="file">07-dating-loop.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">6/9 you asked how to &ldquo;gamify&rdquo; it and said no one can hold you accountable. The matchmaker research you authorized is an open loop with no next step.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">An actions-not-outcomes line in the Sunday review (effort logged, never results), in your encouragement-not-nagging tone. Plus: pick ONE matchmaker to contact.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Narrow the matchmaker options to one; draft the weekly-review effort line for approval.</span></div>
+  </div>
+
+  <!-- 8 -->
+  <div class="card">
+    <div class="head"><span class="num">8</span><h3>Cure the Messages wedge</h3></div>
+    <div class="hook">Half your inbound sweep has been blind since 6/8.</div>
+    <span class="file">08-messages-wedge.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">Texts/iMessage are turned OFF in the sweep because the Mini&rsquo;s chat.db freezes headless. &ldquo;I&rsquo;ll take a look later&rdquo; (6/10) is still open.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">Set Messages.app as a Login Item at the Mini (dummy plug already installed), confirm chat.db reads, re-enable texts in the sweep. Bonus: weekly reliability digest.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Next time at the Mini: add the Login Item, verify the search doesn&rsquo;t hang, flip texts back on.</span></div>
+  </div>
+
+  <!-- 9 -->
+  <div class="card">
+    <div class="head"><span class="num">9</span><h3>Pharmacy schedule &rarr; monthly cadence</h3></div>
+    <div class="hook">The generator nearly nailed July — make it recurring and self-improving.</div>
+    <span class="file">09-schedule-cadence.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">6/9 you taught it the TUA rules and it did ~90%. You fixed the rest by hand (Ricardo/Erin balancing) — that learning should stick.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">Daisy reminds you when the window opens, Claude Code pre-generates into your formatted xlsx copy, and manual tweaks fold back into rules.md each cycle.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Make a clean per-month driver template, capture 6/9 rule clarifications, add the Daisy reminder.</span></div>
+  </div>
+
+  <!-- 10 -->
+  <div class="card">
+    <div class="head"><span class="num">10</span><h3>Kill blind Telegram approvals</h3></div>
+    <div class="hook">Stop rubber-stamping commands you can&rsquo;t read on your phone.</div>
+    <span class="file">10-telegram-approvals.md</span>
+    <div class="row"><span class="k">Why</span><span class="v">Recurring all two weeks: approving bash you can&rsquo;t read, and Daisy flagged &ldquo;down&rdquo; when she&rsquo;s just waiting on a permission.</span></div>
+    <div class="row"><span class="k">Build</span><span class="v">Quarterly allowlist-hygiene audit on Daisy&rsquo;s folder (clear the safe read-only noise), and teach the watchdog &ldquo;waiting &ne; wedged&rdquo; so pending approvals don&rsquo;t trigger false alarms.</span></div>
+    <div class="row action"><span class="k">Next action</span><span class="v">Run the fewer-permission-prompts audit on Daisy&rsquo;s settings (start with the weather step). Build on the Mini.</span></div>
+  </div>
+
+  <div class="section-label">Decisions &middot; choices to make, not builds</div>
+
+  <!-- 11 -->
+  <div class="card">
+    <div class="head"><span class="num">11</span><h3>Apple Watch at the gym</h3></div>
+    <div class="hook">Catch work calls/texts while the work phone&rsquo;s in your bag.</div>
+    <span class="file">11-apple-watch.md</span>
+    <div class="row"><span class="k">Context</span><span class="v">Work phone is MDM-managed; the profile allows a wrist-worn watch. You leaned yes on a cellular watch (~$10/mo) but questioned whether it&rsquo;s worth it for low call volume.</span></div>
+    <div class="row action"><span class="k">Decision</span><span class="v"><strong>Cellular vs GPS-only</strong> — driven by: do you need to catch phone <em>calls</em> to the work line (&rarr; cellular), or just messages/Teams over gym WiFi (&rarr; GPS-only may do)? Then pick a model.</span></div>
+  </div>
+
+  <!-- 12 -->
+  <div class="card">
+    <div class="head"><span class="num">12</span><h3>Photography: what glass next</h3></div>
+    <div class="hook">Do the homework before you spend $600&ndash;$2k.</div>
+    <span class="file">12-photography-lens.md</span>
+    <div class="row"><span class="k">Context</span><span class="v">Canon EOS R, full-frame. You want more bokeh than the 24&ndash;105 f/4. Live choice: 85mm f/2 (portrait, prime) vs 28&ndash;70 f/2.8 (versatile). Counsel leaned stay-in-Canon.</span></div>
+    <div class="row action"><span class="k">Decision</span><span class="v"><strong>Run the tape-zoom test first</strong> — shoot a week locked at ~85mm on your 24&ndash;105; love it &rarr; the prime, keep wishing you could zoom &rarr; the 28&ndash;70. Fix AF/shutter sharpness (free) before buying.</span></div>
+  </div>
+
+  <footer>
+    Generated by your Chief-of-Staff recon &middot; <a href="#top">back to top</a><br>
+    Private &middot; noindex &middot; for Daniel only
+  </footer>
+
+</div>
+</body>
+</html>
